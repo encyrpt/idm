@@ -1,0 +1,21 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# Local app/runtime data
+download-manager/data/
+
+# Reference/experimental upstream checkout, kept outside this repo
+idm/
+
+# Editor and OS noise
+.vscode/
+.idea/
+*.tmp
+*.bak

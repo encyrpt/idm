@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Internet Download Manager</title>
+    <link rel="stylesheet" href="history.css">
+  </head>
+  <body>
+    <div class="dashboardShell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <div class="brandIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M12 3v10.2m0 0 4-4m-4 4-4-4M5 16.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1.5" />
+            </svg>
+          </div>
+          <div>
+            <strong>IDM</strong>
+            <span>Auto Sorter</span>
+          </div>
+        </div>
+
+        <nav class="navGroup">
+          <a class="navItem active" href="#downloads" data-page-link="downloads" aria-current="page">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v10m0 0 4-4m-4 4-4-4M4 17h16v3H4z" /></svg>
+            <span>Downloads</span>
+          </a>
+          <a class="navItem" href="#categories" data-page-link="categories">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z" /></svg>
+            <span>Categories</span>
+          </a>
+          <a class="navItem" href="#activity" data-page-link="activity">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 8v5l3 2M4 12a8 8 0 1 0 2.35-5.65L4 8.7V4" /></svg>
+            <span>History</span>
+          </a>
+          <a class="navItem" href="#settings" data-page-link="settings">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.4 1a7 7 0 0 0-2-1.1L14.2 3h-4.4l-.4 2.8a7 7 0 0 0-2 1.1l-2.4-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.4-1a7 7 0 0 0 2 1.1l.4 2.8h4.4l.4-2.8a7 7 0 0 0 2-1.1l2.4 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z" /></svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <a class="navItem navAbout" href="#about" data-page-link="about">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 17v-6M12 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" /></svg>
+          <span>About</span>
+        </a>
+      </aside>
+
+      <main class="app">
+        <section class="page active" data-page="downloads">
+          <header class="topbar">
+            <div class="titleBlock">
+              <span class="eyebrow">Download Dashboard</span>
+              <h1>Internet Download Manager</h1>
+              <p>Efficiently manage and organize your downloads</p>
+            </div>
+            <div class="toolbar" aria-label="History actions">
+              <button id="refreshBtn" class="button buttonSecondary" type="button">Refresh</button>
+              <button id="exportBtn" class="button buttonSecondary" type="button">Export JSON</button>
+              <button id="clearBtn" class="button buttonDanger" type="button">Clear</button>
+            </div>
+          </header>
+
+          <section class="stats" id="stats" aria-label="Download metrics"></section>
+
+          <section class="controls" aria-label="History filters">
+            <div class="searchField">
+              <label for="searchInput">Search</label>
+              <input id="searchInput" type="search" placeholder="Search file name, URL, category..." autocomplete="off">
+            </div>
+            <div class="selectField">
+              <label for="categoryFilter">Category</label>
+              <select id="categoryFilter">
+                <option value="">All categories</option>
+              </select>
+            </div>
+            <div class="selectField">
+              <label for="statusFilter">Status</label>
+              <select id="statusFilter">
+                <option value="">All statuses</option>
+                <option value="started">Started</option>
+                <option value="in_progress">In Progress</option>
+                <option value="complete">Completed</option>
+                <option value="failed">Failed</option>
+                <option value="missing">Missing</option>
+              </select>
+            </div>
+            <button id="resetFiltersBtn" class="button buttonGhost" type="button" hidden>Reset filters</button>
+          </section>
+
+          <section class="historyCard" aria-label="Download history table">
+            <div class="tableTop">
+              <div>
+                <h2>Downloads</h2>
+                <p id="resultSummary">Showing download history</p>
+              </div>
+            </div>
+            <div class="tableHeader">
+              <span>File</span>
+              <span>Category</span>
+              <span>Status</span>
+              <span>Size</span>
+              <span>Time</span>
+              <span>Actions</span>
+            </div>
+            <div id="historyList"></div>
+          </section>
+        </section>
+
+        <section class="page" data-page="categories" id="categoriesPage"></section>
+        <section class="page" data-page="activity" id="activityPage"></section>
+        <section class="page" data-page="settings" id="settingsPage"></section>
+        <section class="page" data-page="about" id="aboutPage"></section>
+
+        <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+      </main>
+    </div>
+    <script src="history.js"></script>
+  </body>
+</html>

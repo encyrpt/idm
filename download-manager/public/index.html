@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local Download Manager</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>Download Manager</h1>
+          <p>Saving to F:\Downloads</p>
+        </div>
+        <button id="organizeBtn" class="iconButton" title="Run organizer">Organize</button>
+      </header>
+
+      <section class="addPanel">
+        <input id="urlInput" type="url" placeholder="Paste a direct download URL">
+        <button id="addBtn">Add</button>
+      </section>
+
+      <section class="tasks">
+        <div class="tasksHeader">
+          <h2>Queue</h2>
+          <button id="refreshBtn" class="iconButton" title="Refresh">Refresh</button>
+        </div>
+        <div id="taskList" class="taskList"></div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Download Auto Sorter",
+  "version": "0.1.0",
+  "description": "Automatically sort normal browser downloads into category folders.",
+  "permissions": ["downloads", "downloads.open", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Download Auto Sorter",
+    "default_popup": "popup.html"
+  },
+  "options_page": "history.html"
+}
